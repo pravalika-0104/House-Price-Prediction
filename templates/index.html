@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>House Price Predictor - Hyderabad</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #e6f2ff;
+      margin: 0;
+      padding-top: 70px;
+    }
+
+    nav {
+      width: 100%;
+      background: #007bff;
+      color: white;
+      padding: 15px 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 999;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: white;
+      text-decoration: none;
+    }
+
+    .nav-links a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: opacity 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.8;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      animation: slideUp 1s ease-out;
+    }
+
+    h2 {
+      text-align: center;
+      color: #007bff;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      box-sizing: border-box;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      margin-top: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 1.2em;
+      text-align: center;
+      color: #28a745;
+    }
+
+    .error {
+      color: red;
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    small {
+      color: green;
+      display: block;
+      margin-top: 5px;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="nav-container">
+      <a href="home.html" class="logo">🏡 PricePredictor</a>
+      <div class="nav-links">
+        <a href="home.html">Home</a>
+        <a href="register.html">Register</a>
+        <a href="index.html">Predict</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Prediction Form -->
+  <div class="container">
+    <h2>🏠 Hyderabad House Price Prediction</h2>
+    <form id="predict-form">
+      <label for="location">Location:</label>
+      <select id="location" name="location" required></select>
+
+      <label for="area_type">Area Type:</label>
+      <select id="area_type" name="area_type" required>
+        <option value="">Select Area Type</option>
+        <option value="Built-up  Area">Built-up Area</option>
+        <option value="Plot  Area">Plot Area</option>
+        <option value="Super built-up  Area">Super built-up Area</option>
+      </select>
+
+      <label for="bhk">BHK:</label>
+      <select id="bhk" name="bhk" required>
+        <option value="">Select BHK</option>
+        <option value="1">1 BHK</option>
+        <option value="2">2 BHK</option>
+        <option value="3">3 BHK</option>
+        <option value="4">4 BHK</option>
+        <option value="5">5 BHK</option>
+      </select>
+
+      <label for="total_sqft">Total Sqft:</label>
+      <input type="number" id="total_sqft" name="total_sqft" placeholder="Enter total sqft" required>
+      <small id="sqft-hint" style="display:none;"></small>
+
+      <label for="bath">Bathrooms:</label>
+      <select id="bath" name="bath" required>
+        <option value="">Select</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+        <option value="7">7</option>
+        <option value="8">8</option>
+      </select>
+
+      <label for="balcony">Balcony:</label>
+      <select id="balcony" name="balcony" required>
+        <option value="">Select</option>
+        <option value="0">0</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+      </select>
+  
+
+  <!-- 🔽 New Feature: Facing Direction -->
+  <label for="Facing">Facing:</label>
+  <select id="Facing" name="Facing" required>
+    <option value="">Select</option>
+    <option value="East">East</option>
+    <option value="West">West</option>
+    <option value="North">North</option>
+    <option value="South">South</option>
+    <option value="North-East">North-East</option>
+    <option value="North-West">North-West</option>
+    <option value="South-East">South-East</option>
+    <option value="South-West">South-West</option>
+  </select>
+  <label for="furnishing_status">Furnishing Status:</label>
+<select id="furnishing_status" name="furnishing_status" required>
+  <option value="">Select</option>
+  <option value="Furnished">Furnished</option>
+  <option value="Semi-Furnished">Semi-Furnished</option>
+  <option value="Unfurnished">Unfurnished</option>
+</select>
+
+
+      <label for="year_built">Year Built:</label>
+      <input type="number" id="year_built" name="year_built" min="1950" max="2025" required>
+
+      <button type="submit">Predict Price</button>
+    </form>
+
+    <div class="result" id="result"></div>
+    <div class="error" id="error"></div>
+  </div>
+
+  <script>
+    const sqftRanges = {
+      1: [450, 800],
+      2: [800, 1300],
+      3: [1200, 1800],
+      4: [1800, 3000],
+      5: [3000, 4500]
+    };
+
+    document.getElementById("bhk").addEventListener("change", () => {
+      const bhk = parseInt(document.getElementById("bhk").value);
+      const sqftInput = document.getElementById("total_sqft");
+      const hint = document.getElementById("sqft-hint");
+
+      if (sqftRanges[bhk]) {
+        const [min, max] = sqftRanges[bhk];
+        sqftInput.min = min;
+        sqftInput.max = max;
+        sqftInput.placeholder = `Recommended: ${min} - ${max} sqft`;
+        hint.textContent = `✅ Suggested range for ${bhk} BHK: ${min} – ${max} sqft`;
+        hint.style.display = "block";
+      } else {
+        sqftInput.min = "";
+        sqftInput.max = "";
+        sqftInput.placeholder = "Enter total sqft";
+        hint.style.display = "none";
+      }
+    });
+
+    async function loadLocations() {
+      try {
+        const response = await fetch("http://localhost:5000/locations");
+        const data = await response.json();
+        const locationDropdown = document.getElementById("location");
+
+        locationDropdown.innerHTML = '<option value="">Select Location</option>';
+        data.locations.forEach(loc => {
+          const opt = document.createElement("option");
+          opt.value = loc;
+          opt.textContent = loc;
+          locationDropdown.appendChild(opt);
+        });
+      } catch (err) {
+        console.error("Failed to load locations", err);
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", loadLocations);
+
+    document.getElementById("predict-form").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const resultDiv = document.getElementById("result");
+      const errorDiv = document.getElementById("error");
+      resultDiv.textContent = "";
+      errorDiv.textContent = "";
+
+      const formData = {
+        location: document.getElementById("location").value,
+        area_type: document.getElementById("area_type").value,
+        bhk: parseInt(document.getElementById("bhk").value),
+        total_sqft: parseFloat(document.getElementById("total_sqft").value),
+        bath: parseInt(document.getElementById("bath").value),
+        balcony: parseInt(document.getElementById("balcony").value),
+        year_built: parseInt(document.getElementById("year_built").value),
+        Facing:document.getElementById("Facing").value,
+        furnishing_status:document.getElementById("furnishing_status").value
+      };
+
+      try {
+        const response = await fetch("http://localhost:5000/predict", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(formData)
+        });
+
+        const data = await response.json();
+        if (response.ok) {
+          resultDiv.textContent = `💰 Predicted Price: ₹${parseFloat(data.predicted_price).toLocaleString()} Lakhs`;
+        } else {
+          throw new Error(data.error || "Something went wrong.");
+        }
+      } catch (err) {
+        errorDiv.textContent = `❌ Error: ${err.message}`;
+      }
+    });
+  </script>
+</body>
+</html>
+
+

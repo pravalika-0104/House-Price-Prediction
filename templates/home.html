@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hyderabad House Price Predictor - Home</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #e6f2ff;
+      margin: 0;
+      padding-top: 70px;
+    }
+    nav {
+      width: 100%;
+      background: #007bff;
+      color: white;
+      padding: 15px 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 999;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: white;
+      text-decoration: none;
+    }
+    .nav-links a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: opacity 0.3s ease;
+    }
+    .nav-links a:hover {
+      opacity: 0.8;
+    }
+    .hero {
+      background-color: #007bff;
+      color: white;
+      text-align: center;
+      padding: 60px 20px;
+      animation: fadeIn 1.5s ease-in;
+    }
+    .hero h1 {
+      font-size: 2.5em;
+      margin: 0;
+    }
+    .hero p {
+      font-size: 1.2em;
+      margin-top: 10px;
+    }
+    .container {
+      padding: 30px;
+      max-width: 800px;
+      margin: auto;
+      background: white;
+      margin-top: -30px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      animation: slideUp 1s ease-out;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      background-color: #007bff;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+    .btn:hover {
+      background-color: #0056b3;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-container">
+      <a href="home.html" class="logo">🏡 PricePredictor</a>
+      <div class="nav-links">
+        <a href="home.html">Home</a>
+        <a href="register.html">Register</a>
+        <a href="index.html">Predict</a>
+        <a href="contact.html">Contact</a>
+
+      </div>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <h1>🏡 Welcome to Hyderabad House Price Predictor</h1>
+    <p>Get accurate price predictions for properties based on real-time data!</p>
+  </div>
+
+  <div class="container">
+    <h2>Start Your Journey</h2>
+    <p>Use our smart machine learning model to estimate house prices in Hyderabad. Click below to register and start predicting!</p>
+    <center><a href="register.html" class="btn">Register</a></center>
+  </div>
+</body>
+</html>

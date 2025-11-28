@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us - Hyderabad House Price Predictor</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #e6f2ff; padding-top: 70px; }
+    nav {
+      background: #007bff; color: white; padding: 15px 0;
+      position: fixed; width: 100%; top: 0; left: 0; z-index: 999;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+    .nav-container {
+      max-width: 1100px; margin: auto;
+      display: flex; justify-content: space-between; align-items: center; padding: 0 20px;
+    }
+    .logo { color: white; font-size: 1.5rem; font-weight: bold; text-decoration: none; }
+    .nav-links a {
+      color: white; margin-left: 20px; text-decoration: none; font-weight: 500;
+    }
+    .nav-links a:hover { text-decoration: underline; }
+
+    .hero {
+      background-color: #007bff; color: white;
+      text-align: center; padding: 50px 20px;
+      animation: fadeIn 1s ease-in-out;
+    }
+    .hero h1 { font-size: 2.5rem; }
+
+    .container {
+      max-width: 700px; margin: 30px auto; padding: 30px;
+      background: white; box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      border-radius: 12px; animation: slideUp 1s ease-in-out;
+    }
+
+    form { display: flex; flex-direction: column; }
+    label { margin-top: 15px; font-weight: bold; color: #333; }
+    input, textarea {
+      margin-top: 5px; padding: 12px; font-size: 1rem;
+      border-radius: 8px; border: 1px solid #ccc;
+      outline: none; transition: 0.3s;
+    }
+    input:focus, textarea:focus {
+      border-color: #007bff; box-shadow: 0 0 5px rgba(0,123,255,0.2);
+    }
+    button {
+      margin-top: 25px; padding: 12px; background: #007bff;
+      border: none; color: white; font-size: 1rem;
+      border-radius: 8px; cursor: pointer; font-weight: bold;
+      transition: background 0.3s ease;
+    }
+    button:hover { background: #0056b3; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      .nav-container { flex-direction: column; align-items: flex-start; }
+      .nav-links { margin-top: 10px; }
+      .nav-links a { display: block; margin: 10px 0 0 0; }
+      .hero h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-container">
+      <a href="home.html" class="logo">🏡 PricePredictor</a>
+      <div class="nav-links">
+        <a href="home.html">Home</a>
+        <a href="register.html">Register</a>
+        <a href="index.html">Predict</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <h1><i class="fas fa-phone-volume"></i> Contact Us</h1>
+    <p>We’d love to help! Let us know your queries or feedback.</p>
+  </div>
+
+  <div class="container">
+    <form id="contactForm">
+      <label for="name">Your Name</label>
+      <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+
+      <label for="email">Your Email</label>
+      <input type="email" id="email" name="email" placeholder="Enter a valid email" required>
+
+      <label for="message">Your Message</label>
+      <textarea id="message" name="message" rows="6" placeholder="Type your message here..." required></textarea>
+
+      <button type="submit"><i class="fas fa-paper-plane"></i> Send Message</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      alert("Thank you! Your message has been submitted.");
+      window.location.href = "home.html";
+    });
+  </script>
+</body>
+</html>
